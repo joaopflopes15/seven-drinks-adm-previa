@@ -6,6 +6,7 @@
 <title>ADM da loja — Seven Drinks Delivery (prévia demonstrativa)</title>
 <meta name="description" content="Prévia demonstrativa clicável do painel administrativo da loja: pedidos, PDV, produtos, estoque, Pix, funções inteligentes e mais, com dados fictícios.">
 <meta name="theme-color" content="#ffc400">
+<meta name="generator" content="Seven Drinks Delivery sistema v2.6.0 atualizado em 25/12/2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -266,6 +267,25 @@ img{max-width:100%}
 .age-note{margin-top:.5rem;max-width:22rem;color:var(--dim);font-size:.92rem;line-height:1.45}
 .age-btns{margin-top:1.4rem;width:100%;max-width:22rem;display:grid;gap:.7rem}
 .age-btns .btn{width:100%;padding:.95rem;font-family:"Barlow Condensed","Barlow",sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;border-radius:.9rem}
+.version-foot{text-align:center;color:var(--dim);font-size:.78rem;padding:1.2rem 1rem 7.5rem}
+body.adm .version-foot,body.super .version-foot{padding-bottom:2.2rem}
+.season-layer{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.season-layer i{position:absolute;top:-4vh;border-radius:99px;opacity:.85;animation:season-fall linear infinite}
+@keyframes season-fall{to{transform:translateY(112vh) rotate(340deg)}}
+.stock-pill{position:absolute;left:.55rem;bottom:.55rem;z-index:2}
+.pcard .art-btn{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;cursor:pointer}
+.wa-msg{white-space:pre-wrap;text-align:left;background:#e7f6ec;border:1px solid #bfe6cd;border-radius:1rem;padding:.9rem 1rem;font-size:.92rem;line-height:1.5;color:#123524}
+.receipt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.55;background:#fff;border:1px dashed var(--border);border-radius:.8rem;padding:1rem;text-align:left;white-space:pre-wrap}
+.rate-row{display:flex;gap:.35rem;justify-content:center;margin-top:.6rem}
+.rate-row button{color:#ddd6c2;padding:.3rem}
+.rate-row button.on{color:#f5b800}
+.rate-row button.on svg{fill:#f5b800}
+.detail-art{position:relative;height:16rem;border-radius:1.4rem;background:linear-gradient(180deg,#fffdf4,#f7f1de);border:1px solid var(--border);overflow:hidden}
+.detail-art svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb-row{display:flex;gap:.5rem;margin-top:.6rem}
+.thumb-row button{flex:1;height:4.2rem;border-radius:.9rem;border:2px solid var(--border);background:linear-gradient(180deg,#fffdf4,#f7f1de);position:relative;overflow:hidden;padding:0}
+.thumb-row button[aria-pressed="true"]{border-color:var(--yellow2)}
+.thumb-row svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------------- ADM da loja e ADM maior ---------------- */
 .adm-head{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
@@ -361,8 +381,9 @@ img{max-width:100%}
 .pdv-item small{color:var(--gold);font-weight:800}
 </style>
 </head>
-<body>
-<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM da loja · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<body class="adm">
+<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM da loja · sistema v2.6.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<p class="version-foot">Seven Drinks Delivery · sistema v2.6.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function brl(c){return 'R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -488,6 +509,7 @@ function resumoHtml(){
         '<button type="button" class="btn btn-ghost btn-sm" data-act="goto" data-id="estoque">Repor</button>')
       +rowItem('Vodka 1L acabando','Restam 3 un. · mínimo 6 · vende ~5 por dia',
         '<button type="button" class="btn btn-ghost btn-sm" data-act="goto" data-id="estoque">Ver faltas</button>')
+      +rowItem('2 pedidos agendados','sábado 18h e domingo 12h · aviso de preparar no horário','<button type="button" class="btn btn-ghost btn-sm" data-act="goto" data-id="agenda">Ver agenda</button>')
       +rowItem('Loja aberta até às 00h','Entrega 30–45 min · taxa '+brl(700),
         '<button type="button" class="btn btn-ghost btn-sm" data-act="pause">'+(state.paused?'Reabrir pedidos':'Pausar pedidos')+'</button>'))
     +'</div>';
@@ -511,7 +533,9 @@ function pedidosHtml(){
         +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Comprovante recusado e cliente avisado (demonstração)">Recusar comprovante</button></div></div>':'')
       +'<div class="actions">'
       +(next?'<button type="button" class="btn btn-dark btn-sm" data-act="advance" data-id="'+ix+'">'+next+'</button>':'')
-      +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Notinha liberada após confirmação e pagamento">Notinha</button>'
+      +(o.stage>=1
+        ?'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Notinha liberada: pedido confirmado e pago (PDF/imprimir)">Notinha liberada</button>'
+        :'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Notinha bloqueada: libera só após confirmar e o pagamento aprovar">'+ic('lock',14)+' Notinha bloqueada</button>')
       +'<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Mensagem completa pronta para o WhatsApp do cliente">WhatsApp do cliente</button>'
       +'</div></section>';
   }).join('');
@@ -542,7 +566,7 @@ function pdvHtml(){
       +(state.pdvPay==='dinheiro'?'<p class="hint" style="margin-top:.7rem">Recebido '+brl(received)+' · <strong style="color:var(--text)">Troco '+brl(change)+'</strong></p>':'')
       +'<div class="actions"><button type="button" class="btn btn-yellow" style="flex:1;padding:.95rem" data-act="pdv-close">Fechar venda</button>'
       +'<button type="button" class="btn btn-ghost" style="padding:.95rem 1.2rem" data-act="pdv-clear">Limpar</button></div>'
-      +'<p class="hint" style="margin-top:.7rem">Sem internet, a venda entra na fila offline e sincroniza depois, sem duplicar.</p>')
+      +'<p class="hint" style="margin-top:.7rem">Atalhos de teclado e leitor de código de barras. Sem internet, a venda entra na <strong>fila offline</strong> (0 aguardando) e sincroniza depois, sem duplicar. Comandas, fiado e devolução com auditoria.</p>')
     +'</div>';
 }
 function produtosHtml(){
@@ -564,13 +588,16 @@ function produtosHtml(){
   return head+panel('Catálogo da loja','box','Preço, custo, margem e estoque num lugar só. Interruptor mostra ou esconde da vitrine.',rows);
 }
 function cadastroHtml(){
+  var modes=['Foto','Código de barras','Importar planilha','Modelos prontos','Manual'];
   var opts=[['original','Foto original','Como saiu da câmera',true],['branco','Fundo branco','Recorte limpo, recomendado',false],['melhorada','Melhorada','Luz, cor e nitidez',false]];
-  return '<div class="steps3">'
+  return '<div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem">'
+    +modes.map(function(m,i){return '<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-act="toast" data-id="Modo de cadastro: '+m+' (demonstração)">'+m+'</button>'}).join('')
+    +'</div><div class="steps3">'
     +'<div class="step-card"><span class="num">1</span><h3 class="fd" style="font-size:1.25rem;font-weight:700;text-transform:uppercase;margin-top:.6rem">Jogue a foto</h3>'
-    +'<p class="hint">Tire foto do rótulo ou envie várias da galeria, um produto por foto.</p>'
+    +'<p class="hint">Tire foto do rótulo ou envie várias da galeria, um produto por foto. A foto original fica <strong>sem chuviscar</strong>, sem marca d\'água e sem inventar produto.</p>'
     +'<div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="toast" data-id="Câmera aberta (demonstração)">'+ic('camera',15)+' Tirar foto</button></div></div>'
     +'<div class="step-card"><span class="num">2</span><h3 class="fd" style="font-size:1.25rem;font-weight:700;text-transform:uppercase;margin-top:.6rem">Confira o identificado</h3>'
-    +'<p class="hint">Nome, marca, volume e categoria lidos do rótulo. Se a categoria não existir, o sistema cria.</p></div>'
+    +'<p class="hint">Nome, marca, volume e categoria lidos do rótulo. Se a categoria não existir na loja, o sistema <strong>cria a categoria automaticamente</strong> com ícone.</p></div>'
     +'<div class="step-card"><span class="num">3</span><h3 class="fd" style="font-size:1.25rem;font-weight:700;text-transform:uppercase;margin-top:.6rem">Preço e salvar</h3>'
     +'<p class="hint">Custo gera preço sugerido pela margem alvo. Estoque, fornecedor e complementos no mesmo passo.</p></div></div>'
     +panel('Revisão do produto identificado','sparkles','Exemplo: foto de um produto de limpeza numa adega — a categoria Limpeza seria criada automaticamente.',
@@ -700,7 +727,18 @@ function funcoesHtml(){
    ['Combos e promoções','Kits, leve X pague Y e frete grátis','Site e ADM'],
    ['Pedido agendado','Cliente escolhe dia e horário','Site e ADM'],
    ['Temas de datas especiais','Natal, Carnaval, Junina e mais, animados','Site'],
-   ['Avaliações e pedir de novo','Estrelas no pedido concluído','Site']
+   ['Avaliações e pedir de novo','Estrelas no pedido concluído','Site'],
+   ['Entrega por bairro e motoboy','Taxa, prazo, mínimo, fila e rota','Site e ADM'],
+   ['Estoque Pro','Validade, lote, perda, inventário e custo médio','ADM'],
+   ['Clientes e retorno sem spam','Ficha, segmentos e consentimento','ADM'],
+   ['Equipe, cargos e auditoria','PIN por pessoa, permissões e registro','ADM'],
+   ['Relatórios completos','Lucro, pico, bairro, canal e previsão de falta','ADM'],
+   ['Aplicativo instalável','Ícone na tela inicial da loja e do PDV','Site e ADM'],
+   ['PDV com fila offline','Venda sem internet sincroniza sem duplicar','ADM'],
+   ['Pedido no WhatsApp da loja','Completo e com emojis, inclusive Pix no site','WhatsApp'],
+   ['Notinha após confirmado e pago','Recibo em PDF/imprimir, sem logo','Site e ADM'],
+   ['Verificação +18','Capa de idade antes do catálogo','Site'],
+   ['Pausa de pedidos','Catálogo navegável, checkout bloqueado','Site e ADM']
   ];
   return panel('Central de funções inteligentes','sparkles','Cada função liga e desliga sozinha, sem apagar dados. Pensando em alugar: cada loja mostra só o que quiser.',
     rowItem('<strong>Interruptor geral das funções inteligentes</strong>','pausa todas sem perder os ajustes individuais',tgl('feat-geral',true))
@@ -741,6 +779,10 @@ function whatsappHtml(){
         :'<p class="hint">Toque em “Próxima mensagem” para ver a conversa acontecer.</p>')
       +'</div><div class="actions"><button type="button" class="btn btn-yellow btn-sm" data-act="wa-next" '+(state.waStep>=WA_SCRIPT.length?'disabled':'')+'>Próxima mensagem</button>'
       +'<button type="button" class="btn btn-ghost btn-sm" data-act="wa-reset">Recomeçar</button></div>')
+    +panel('Modelo da mensagem do pedido','chat','Todo pedido cai no WhatsApp da loja assim, inclusive pagando Pix no site. Texto editável no sistema real.',
+      '<div class="wa-msg" style="margin-top:.9rem">🧾 *Novo pedido SD-0012 — Seven Drinks Delivery*\n👤 Cliente Exemplo A · (11) 90000-0000\n🛵 Entrega: Rua Exemplo, 456 — Centro\n\n• 1x Kit Churrasco Completo — '+brl(7990)+'\n💰 *Total: '+brl(8690)+'* (com taxa de entrega)\n💳 Pagamento: Pix no site, aguardando confirmação\n🙏 Obrigado pela preferência!</div>'
+      +rowItem('Enviar sempre ao WhatsApp da loja','mesmo com Pix pago no site',tgl('wa-always',true))
+      +rowItem('Conversas e pedidos gerados','hoje: 12 conversas · 5 pedidos montados pelo robô','<span class="pill pill-open">registrado</span>'))
     +panel('Ativação oficial','shield','Sem gambiarra no seu número: nada de automação não oficial que possa bloquear a loja.',
       rowItem('Número da loja verificado','WhatsApp Business oficial','<span class="pill pill-gray">preparado</span>')
       +rowItem('Conexão com o sistema','mensagens recebidas viram pedido no ADM','<span class="pill pill-gray">preparado</span>')
@@ -767,7 +809,9 @@ function aparenciaHtml(){
     +panel('Datas especiais animadas','sparkles','Enfeite de verdade no fundo e dentro dos botões, com agendamento e volta automática ao padrão.',
       '<div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem">'
       +seasonal.map(function(s){return '<button type="button" class="chip" data-act="toast" data-id="Tema de '+s+' aplicado na prévia da loja (demonstração)">'+s+'</button>'}).join('')+'</div>'
-      +rowItem('Animação dos enfeites','respeita “reduzir movimento” do aparelho',tgl('seasonal-anim',true))
+      +rowItem('Animação dos enfeites','no fundo e dentro dos botões · respeita “reduzir movimento”',tgl('seasonal-anim',true))
+      +rowItem('Agendamento do tema','começa e termina na data certa, volta sozinho ao padrão',tgl('seasonal-schedule',true))
+      +rowItem('Intensidade dos enfeites','leve, média ou festa',tgl('seasonal-intensity',true))
       +'<div class="actions"><button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Voltou ao visual padrão aprovado">Voltar ao padrão</button></div>')
     +'</div>';
 }
@@ -827,7 +871,8 @@ function clientesHtml(){
     +panel('Ficha e retorno sem spam','users','Histórico completo por cliente; oferta só para quem aceitou receber.',
       rowItem('Cliente Exemplo A','14 pedidos · ticket '+brl(7240)+' · 240 pontos','<span class="pill pill-open">Fiel</span>')
       +rowItem('Cliente Exemplo G','sem comprar há 42 dias · aceitou ofertas','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Mensagem de retorno pronta para envio manual">Chamar de volta</button>')
-      +rowItem('Carrinho abandonado','3 hoje · lembrete só com consentimento',''));
+      +rowItem('Carrinho abandonado','3 hoje · lembrete só com consentimento','')
+      +rowItem('Aniversariantes da semana','4 clientes · cupom surpresa configurável','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Cupom de aniversário pronto para envio manual">Preparar surpresa</button>'));
 }
 function equipeHtml(){
   return panel('Cargos, PIN e auditoria','shield','O ADM da loja fica escondido do público: equipe entra por caminho separado, cada pessoa com seu PIN.',
@@ -835,6 +880,8 @@ function equipeHtml(){
     +rowItem('Gerente Exemplo','pedidos, produtos, financeiro · PIN próprio',tgl('team-manager',true))
     +rowItem('Atendente Exemplo','pedidos e PDV · sem ver custo',tgl('team-clerk',true))
     +rowItem('Motoboy Exemplo','só a fila de entregas dele',tgl('team-courier',true))
+    +rowItem('Permissões por cargo','pedidos, produtos, estoque, financeiro, clientes, fidelidade, promoções, entrega, equipe, relatórios e configurações','')
+    +rowItem('Limite de desconto por pessoa','atendente até 5%, gerente até 15%, dono sem limite','')
     +rowItem('Auditoria','quem fez o quê, com horário: cancelamento, desconto, fechamento','<button type="button" class="btn btn-ghost btn-sm" data-act="toast" data-id="Registro de auditoria aberto (demonstração)">Ver registro</button>'));
 }
 function relatoriosHtml(){
@@ -850,7 +897,13 @@ function relatoriosHtml(){
     +panel('Bairro que mais pede','pin','',
       rowItem('Centro','38% dos pedidos · ticket '+brl(6890),'')
       +rowItem('Jardim Exemplo','27% dos pedidos · ticket '+brl(6120),'')
-      +rowItem('Previsão de falta','caixa de cerveja acaba domingo no ritmo atual','<span class="pill pill-warn">Comprar</span>'));
+      +rowItem('Previsão de falta','caixa de cerveja acaba domingo no ritmo atual','<span class="pill pill-warn">Comprar</span>'))
+    +panel('Lucro por categoria e canal de venda','chart','',
+      rowItem('Bebidas','lucro '+brl(1620000)+' · margem 34%','')
+      +rowItem('Petiscos','lucro '+brl(486000)+' · margem 41%','')
+      +rowItem('Tabacaria','lucro '+brl(307800)+' · margem 45%','')
+      +rowItem('Canal: site / WhatsApp / balcão','58% / 27% / 15% dos pedidos','')
+      +rowItem('Semana atual vs. anterior','pedidos e receita lado a lado','<span class="pill pill-open">+12%</span>'));
 }
 function lojaConfigHtml(){
   return '<div class="cols">'
@@ -862,7 +915,8 @@ function lojaConfigHtml(){
     +panel('Backup e implantação','download','',
       rowItem('Backup da loja (JSON)','configurações sem PIN nem segredos','<button type="button" class="btn btn-yellow btn-sm" data-act="export">Exportar</button>')
       +rowItem('Checklist de implantação','marca, WhatsApp, Pix, catálogo, equipe','<span class="pill pill-open">9 de 10</span>')
-      +rowItem('Instalar como aplicativo','loja e PDV com ícone próprio',tgl('install-app',true)))
+      +rowItem('Instalar aplicativo','loja e PDV com ícone próprio, tela cheia',tgl('install-app',true))
+      +rowItem('Tela de assinatura pausada','se a mensalidade atrasar, o cliente vê “Assinatura pausada — efetue o pagamento”, sem perder dados','<span class="pill pill-gray">automático</span>'))
     +'</div>';
 }
 var AREA_HTML={resumo:resumoHtml,pedidos:pedidosHtml,pdv:pdvHtml,produtos:produtosHtml,cadastro:cadastroHtml,
