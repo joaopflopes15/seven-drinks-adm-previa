@@ -6,7 +6,7 @@
 <title>ADM da loja — Seven Drinks Delivery (prévia demonstrativa)</title>
 <meta name="description" content="Prévia demonstrativa clicável do painel administrativo da loja: pedidos, PDV, produtos, estoque, Pix, funções inteligentes e mais, com dados fictícios.">
 <meta name="theme-color" content="#ffc400">
-<meta name="generator" content="Seven Drinks Delivery sistema v2.9.0 atualizado em 25/12/2026">
+<meta name="generator" content="Seven Drinks Delivery sistema v2.9.1 atualizado em 26/12/2026">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -407,11 +407,78 @@ body.adm .version-foot,body.super .version-foot{padding-bottom:2.2rem}
 .pdv-item .ph svg{position:absolute;inset:0;width:100%;height:100%}
 .pdv-item strong{display:block;font-size:.8rem;line-height:1.2;margin-top:.3rem}
 .pdv-item small{color:var(--gold);font-weight:800}
+
+/* ---- v2.9.1: ADMs em tela toda (PC, tablet, celular e telas grandes) ---- */
+:root{--gutter:clamp(.85rem,2vw,2rem)}
+html,body{width:100%;overflow-x:clip}
+.wrap{width:100%;max-width:none;margin:0;padding-left:var(--gutter);padding-right:var(--gutter)}
+.ribbon{padding-left:var(--gutter);padding-right:var(--gutter)}
+.tabs{margin-left:calc(var(--gutter)*-1);margin-right:calc(var(--gutter)*-1);padding-left:var(--gutter);padding-right:var(--gutter);scroll-padding-inline:var(--gutter)}
+.chips,.shelf-row{margin-left:calc(var(--gutter)*-1);margin-right:calc(var(--gutter)*-1);padding-left:var(--gutter);padding-right:var(--gutter)}
+.adm-main,.adm-head-in,.panel,.cols,.kpis,.store-card,.row-item .grow{min-width:0}
+img,svg,video{max-width:100%}
+.area-head p{max-width:64rem}
+.meta-grid>div{min-width:0;overflow-wrap:anywhere}
+.store-card{overflow:hidden}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr))}
+  .meta-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){
+  .panel{padding:1.35rem}
+  .pdv-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .grid-products{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .combo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-main>div[style^="display:grid;gap:1rem"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-main div[style^="display:grid;gap:.55rem"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1600px){
+  .adm-head h1{font-size:1.8rem}
+  .area-head h2{font-size:2.35rem}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.85rem}
+  .cols{gap:1.25rem}
+  .grid-products{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .combo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sched-slots{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .adm-main>div[style^="display:grid;gap:1rem"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-main div[style^="display:grid;gap:.55rem"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:2200px){
+  :root{--gutter:3rem}
+  .grid-products{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  :root{--gutter:.85rem}
+  .ribbon{font-size:.75rem}
+  .adm-head-in{flex-wrap:wrap}
+  .adm-head-in>div:nth-child(2){flex:1 1 12rem!important}
+  .kpi strong{font-size:clamp(1.25rem,6vw,1.7rem)}
+  .adm-head h1{font-size:1.35rem}
+  .adm-head .sub{white-space:normal;overflow-wrap:anywhere}
+  .panel{padding:1rem}
+  .field-row{grid-template-columns:minmax(0,1fr)}
+  .pdv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row-item{flex-wrap:wrap}
+  .row-item .grow{flex:1 1 10rem}
+  .seg button{min-width:0;padding:.6rem .2rem;font-size:.85rem}
+  .tab{padding:.55rem .8rem}
+  .bars{gap:.3rem}
+  .bars .val{font-size:.65rem}
+}
+@media(max-width:360px){.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="adm">
-<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM da loja · sistema v2.9.0 · atualizado em 25/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
-<p class="version-foot">Seven Drinks Delivery · sistema v2.9.0 · atualizado em 25/12/2026 · prévia demonstrativa com dados fictícios</p>
+<div class="ribbon"><span class="ribbon-dot"></span><span><strong>Prévia demonstrativa</strong> · ADM da loja · sistema v2.9.1 · atualizado em 26/12/2026 · dados fictícios, nada aqui é pedido real</span></div><div id="app"></div>
+<p class="version-foot">Seven Drinks Delivery · sistema v2.9.1 · atualizado em 26/12/2026 · prévia demonstrativa com dados fictícios</p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 function brl(c){return 'R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
